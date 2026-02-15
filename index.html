@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AstroLingo - Астрономияны қазақ тілінде ойын арқылы үйрену">
+    <title>AstroLingo - Ғарышқа саяхат!</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0e27">
+</head>
+
+<body>
+    <!-- Onboarding Screen -->
+    <div id="onboarding-screen" class="screen active">
+        <canvas id="space-canvas"></canvas>
+        <div class="onboarding-content">
+            <div id="zhuldyz-intro" class="zhuldyz-container">
+                <div class="zhuldyz-avatar">⭐</div>
+                <div class="zhuldyz-speech">
+                    <p id="zhuldyz-text">Сәлем! Мен – Жұлдыз. Сенің ғарыштағы досың боламын!</p>
+                </div>
+                <button id="intro-next-btn" class="btn-primary" style="margin-top: 20px;">Келесі ➡️</button>
+            </div>
+            <div id="registration-form" class="registration-form hidden">
+                <h2>Қош келдің!</h2>
+                <input type="text" id="username-input" placeholder="Никнейм (мысалы: МарсҚызы)" maxlength="20">
+                <input type="number" id="age-input" placeholder="Жасы" min="7" max="18" value="10">
+                <input type="text" id="city-input" placeholder="Қала" maxlength="30">
+                <button id="start-btn" class="btn-primary">Бастау 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="main-screen" class="screen">
+        <!-- Header -->
+        <!-- Header -->
+        <header class="app-header">
+            <div class="user-info">
+                <div class="avatar-circle" id="user-avatar">👤</div>
+                <div class="user-details">
+                    <span id="display-username">Қолданушы</span>
+                </div>
+            </div>
+            <button id="theme-toggle" class="btn-theme-toggle" title="Тақырыпты өзгерту">☀️</button>
+        </header>
+
+        <!-- Top Navigation -->
+        <nav class="main-nav">
+            <button class="nav-item active" data-target="home-view">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Басты</span>
+            </button>
+            <button class="nav-item" data-target="comics-view">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Комикстер</span>
+            </button>
+            <button class="nav-item" data-target="profile-view">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Профиль</span>
+            </button>
+        </nav>
+
+
+        <!-- Main Content Views -->
+        <main class="main-content">
+            <!-- Home View -->
+            <div id="home-view" class="view-section active">
+                <div id="welcome-message" class="welcome-section">
+                    <h1>Сәлем, <span id="welcome-username"></span>! 👋</h1>
+                    <p>Астрономияны үйрену саяхатың басталды!</p>
+                </div>
+                <div class="learning-path-container">
+                    <h2 class="path-title">Оқу жолы</h2>
+                    <div id="learning-path" class="learning-path">
+                        <!-- Stages will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="comics-view" class="view-section">
+                <div class="comics-section">
+                    <h2>Ғарыштық комикстер</h2>
+                    <p class="section-subtitle">Әр кезеңді аяқтап, жаңа комикс бөлімдерін аш!</p>
+                    <div id="comics-grid" class="cards-grid">
+                        <!-- Comics will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="profile-view" class="view-section">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">👤</div>
+                    <h2 id="profile-username">Қолданушы</h2>
+                </div>
+                <div class="profile-stats-grid">
+                    <div class="p-stat-card">
+                        <span class="p-stat-icon">📚</span>
+                        <div class="p-stat-info">
+                            <span class="p-stat-value" id="profile-comics-count">0/20</span>
+                            <span class="p-stat-label">Комикстер</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="achievements-section">
+                    <h3>Жетістіктер</h3>
+                    <div id="achievements-list" class="achievements-list">
+                        <!-- Achievements generated dynamically -->
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-logout">Профилде шығу</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lesson Screen -->
+    <div id="lesson-screen" class="screen">
+        <div class="lesson-header">
+            <button id="back-to-main" class="btn-back">← Артқа</button>
+            <div class="lesson-progress">
+                <div class="progress-bar">
+                    <div id="lesson-progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="lesson-progress-text">1/10</span>
+            </div>
+        </div>
+        <div class="lesson-content">
+            <div id="lesson-learning-content" class="lesson-learning-content hidden"></div>
+            <div id="lesson-question" class="lesson-question"></div>
+            <div id="lesson-options" class="lesson-options"></div>
+            <div id="lesson-feedback" class="lesson-feedback hidden"></div>
+            <button id="start-quiz-btn" class="btn-primary hidden">Квиз Орындау</button>
+            <button id="next-question-btn" class="btn-primary hidden">Келесі</button>
+            <button id="finish-quiz-btn" class="btn-primary hidden">Квизді аяктау</button>
+        </div>
+    </div>
+
+    <!-- Comic Viewer Modal -->
+    <div id="comic-viewer" class="modal hidden">
+        <div class="modal-content comic-modal">
+            <button id="close-comic" class="btn-close">&times;</button>
+            <div id="comic-panels-container" class="comic-panels">
+                <!-- Panels will be injected here -->
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
